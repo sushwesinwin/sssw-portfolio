@@ -80,10 +80,10 @@ export function PortfolioNav() {
   const [hidden, setHidden] = useState(false);
   const [copied, setCopied] = useState(false);
   const email = "sushwesinw@gmail.com";
-  const phone = "+65 8616 4132";
+  const phone = "+65 8413 5382";
   const telegram = "@sushwesinwin";
-  const address = "BLK 433 Choa Chu Kang Ave 4, Singapore 680433";
-  const mapUrl = "https://maps.app.goo.gl/Z5vVtD72bZUHWyH86";
+  const address = "Choa Chu Kang Ave 4, Singapore 680437";
+  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Choa%20Chu%20Kang%20Ave%204%20Singapore%20680437";
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -237,7 +237,7 @@ export function PortfolioNav() {
                   </button>
                 </div>
                 <div className="grid gap-3">
-                  <a href="tel:+6586164132" className={contactButtonClass}>
+                  <a href="tel:+6584135382" className={contactButtonClass}>
                     <span className={contactIconClass}>
                       <Phone className="size-4" />
                     </span>
@@ -247,7 +247,7 @@ export function PortfolioNav() {
                     </span>
                   </a>
                   <a
-                    href="https://wa.me/6586164132"
+                    href="https://wa.me/6584135382"
                     target="_blank"
                     rel="noreferrer"
                     className={contactButtonClass}
