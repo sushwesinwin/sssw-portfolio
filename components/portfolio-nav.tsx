@@ -80,10 +80,10 @@ export function PortfolioNav() {
   const [hidden, setHidden] = useState(false);
   const [copied, setCopied] = useState(false);
   const email = "sushwesinw@gmail.com";
-  const phone = "+65 8413 5382";
+  const phone = "+65 9084 4825";
   const telegram = "@sushwesinwin";
-  const address = "Choa Chu Kang Ave 4, Singapore 680437";
-  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Choa%20Chu%20Kang%20Ave%204%20Singapore%20680437";
+  const address = "Choa Chu Kang, Singapore";
+  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Choa%20Chu%20Kang%20Singapore";
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -132,7 +132,7 @@ export function PortfolioNav() {
         className={resumeButtonClass}
       >
         <a
-          href="/Su_Shwe_Sin_Win_Web_Developer_Resume.pdf?v=20260812"
+          href="/Su_Shwe_Sin_Win_Web_Developer_Resume.pdf?v=20261018"
           download="Su_Shwe_Sin_Win_Web_Developer_Resume.pdf"
           aria-label="Download resume"
         >
@@ -237,7 +237,7 @@ export function PortfolioNav() {
                   </button>
                 </div>
                 <div className="grid gap-3">
-                  <a href="tel:+6584135382" className={contactButtonClass}>
+                  <a href="tel:+6590844825" className={contactButtonClass}>
                     <span className={contactIconClass}>
                       <Phone className="size-4" />
                     </span>
@@ -247,7 +247,7 @@ export function PortfolioNav() {
                     </span>
                   </a>
                   <a
-                    href="https://wa.me/6584135382"
+                    href="https://wa.me/6590844825"
                     target="_blank"
                     rel="noreferrer"
                     className={contactButtonClass}
