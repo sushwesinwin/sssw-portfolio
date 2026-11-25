@@ -4,7 +4,7 @@ import { FiGithub, FiLinkedin } from "react-icons/fi";
 
 import Ferrofluid from "@/components/Ferrofluid";
 import GlareHover from "@/components/GlareHover";
-import Lanyard from "@/components/Lanyard";
+import LanyardBadge from "@/components/LanyardBadge";
 import { PortfolioNav } from "@/components/portfolio-nav";
 import { SelectedWorkSection } from "@/components/selected-work-section";
 import SpotlightCard from "@/components/SpotlightCard";
@@ -30,7 +30,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#0A0A0A] text-white">
       <GlareHover
         width="100%"
-        height="100vh"
+        height="auto"
         background="transparent"
         borderColor="transparent"
         borderRadius="0"
@@ -39,12 +39,12 @@ export default function Home() {
       >
         <section className="w-full overflow-hidden">
           <TargetCursor targetSelector={cursorSelector} cursorColor="#ffffff" />
-          <div className={`${pageContainer} relative flex min-h-screen flex-col pb-5 pt-24 sm:pt-24`}>
+          <div className={`${pageContainer} relative flex min-h-screen flex-col pb-28 pt-24 sm:pb-32`}>
             <PortfolioNav />
             <p aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(4rem,18vw,13rem)] font-black leading-none tracking-normal text-white/[0.035]">
               DEVELOPER
             </p>
-            <div className="absolute inset-0 z-20 flex items-center justify-center px-5 pt-16 text-center sm:pt-20 lg:text-left">
+            <div className="relative z-20 flex flex-1 items-center justify-center py-8 text-center lg:py-10 lg:text-left">
               <div className="mx-auto grid w-full max-w-5xl items-center gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10">
                 <div>
                   <p className="hero-enter hero-enter-1 mb-4 font-mono text-xs font-semibold uppercase tracking-[0.32em] text-white/35 sm:text-sm">
@@ -63,20 +63,44 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="hero-enter hero-enter-1 h-[24rem] w-full min-w-0 sm:h-[30rem] lg:h-[34rem]">
-                  <Lanyard
-                    position={[0, 0, 22]}
-                    gravity={[0, -35, 0]}
-                    fov={22}
-                    frontImage="/lanyard-card.png"
-                    imageFit="contain"
-                    lanyardWidth={0.9}
-                    cardScale={3}
+                  <LanyardBadge
+                    className="h-full w-full"
+                    ariaLabel="Su Shwe Sin Win's developer ID badge"
+                    frontContent={
+                      <div className="flex h-full flex-col bg-[#f4f2ed] p-4 text-left">
+                        <div className="mb-3 mt-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em]">
+                          <span className="font-bold text-neutral-800">SSSW<span className="text-orange-600">.</span></span>
+                          <span className="text-neutral-500">Developer / 01</span>
+                        </div>
+                        <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-neutral-200 ring-1 ring-black/5">
+                          <Image src="/sssw.png" alt="Su Shwe Sin Win" fill sizes="260px" draggable={false} className="object-cover object-center" />
+                        </div>
+                        <p className="mt-3 text-[23px] font-bold leading-[1.05] tracking-tight">Su Shwe<br />Sin Win<span className="text-orange-600">.</span></p>
+                        <p className="mt-1.5 text-[11px] text-neutral-600">Full Stack Developer</p>
+                        <div className="mt-3 flex shrink-0 items-center justify-between border-t border-neutral-300/70 pt-2.5">
+                          <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-wider text-neutral-600"><span className="size-1.5 rounded-full bg-orange-500" />Singapore</span>
+                          <ArrowUpRight aria-hidden="true" className="size-3.5 text-orange-600" />
+                        </div>
+                      </div>
+                    }
+                    backContent={
+                      <div className="flex h-full flex-col bg-[#191919] p-5 text-left text-white">
+                        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-orange-400">Behind the build</p>
+                        <p className="mt-4 text-[26px] font-semibold leading-[1.05] tracking-tight">Ideas into<br />interfaces<span className="text-orange-400">.</span></p>
+                        <p className="mt-2 text-[10px] leading-relaxed text-neutral-400">Have something in mind?<br />Let&apos;s build it together.</p>
+                        <div className="mt-auto grid divide-y divide-white/10 border-y border-white/10 text-[11px]">
+                          <a href="mailto:sushwesinw@gmail.com" className="flex min-h-8 items-center justify-between transition-colors hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-orange-400">Email me <ArrowUpRight aria-hidden="true" className="size-3.5 text-orange-400" /></a>
+                          <a href="https://github.com/sushwesinwin" target="_blank" rel="noreferrer" className="flex min-h-8 items-center justify-between transition-colors hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-orange-400">GitHub <ArrowUpRight aria-hidden="true" className="size-3.5 text-orange-400" /></a>
+                          <a href="/Su_Shwe_Sin_Win_Web_Developer_Resume.pdf" target="_blank" rel="noreferrer" className="flex min-h-8 items-center justify-between transition-colors hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-orange-400">View résumé <ArrowUpRight aria-hidden="true" className="size-3.5 text-orange-400" /></a>
+                        </div>
+                      </div>
+                    }
                   />
                 </div>
                 <h1 className="sr-only">Su Shwe Sin Win, Full-Stack Developer</h1>
               </div>
             </div>
-            <div className="scroll-line absolute bottom-20 left-1/2 h-16 w-px -translate-x-1/2 bg-white/15 sm:bottom-24 sm:h-20" />
+            <div className="scroll-line absolute bottom-20 left-1/2 hidden h-10 w-px -translate-x-1/2 bg-white/15 lg:block" />
             <div className="hero-logo-strip absolute inset-x-4 bottom-5 grid h-12 grid-cols-5 items-center gap-3 sm:inset-x-8 sm:h-14 sm:gap-4 lg:inset-x-10">
               {heroTechSlots.map(([first, second], index) => {
                 const FirstIcon = first.icon;
