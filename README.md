@@ -1,117 +1,78 @@
-# Su Shwe Sin Win Portfolio
+# Su Shwe Sin Win — Portfolio
 
-A single-page developer portfolio for **Su Shwe Sin Win**, built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
+A Next.js App Router portfolio built around the concept **Engineered, thoughtfully**: ink and ivory, restrained copper accents, editorial typography, and purposeful 3D.
 
-It presents selected work, technical skills, education, certifications, and contact links with responsive layouts and interactive visual effects.
+## Run locally
 
-## Highlights
-
-- Sticky selected-work section with project previews
-- Animated hero with rotating tech icons
-- Desktop target cursor interaction
-- Mobile contact drawer
-- Responsive tech stack, education, and certification sections
-- Static portfolio data extracted into a shared data module
-
-## Tech Stack
-
-| Area | Tools |
-| --- | --- |
-| Framework | Next.js 16 App Router |
-| UI | React 19, TypeScript |
-| Styling | Tailwind CSS 4 |
-| Motion / Effects | GSAP, OGL, custom CSS animations |
-| Icons | lucide-react, react-icons, Hugeicons |
-| UI primitives | radix-ui, vaul, shadcn utilities |
-
-## Project Structure
-
-```text
-app/
-  icon.svg          Site icon
-  layout.tsx        Metadata, fonts, root layout
-  page.tsx          Main portfolio page
-  globals.css       Global styles and animations
-
-components/
-  portfolio-nav.tsx          Fixed nav and contact drawer
-  selected-work-section.tsx  Sticky selected-work showcase
-  TargetCursor.jsx           Custom cursor behavior
-  SpotlightCard.jsx          Footer spotlight effect
-  Ferrofluid.jsx             Background visual effect
-  ui/                        Shared UI primitives
-
-lib/
-  portfolio-data.ts  In-memory portfolio content arrays
-  utils.ts           Shared utility helpers
-
-public/
-  selected-work/    Project preview images
-  certi/            Certification assets
-```
-
-## Getting Started
-
-Install dependencies:
-
-```bash
+```sh
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open:
+Open `http://localhost:3000`. Production builds use `npm run build` and `npm run start`.
+
+Persistent Turbopack development caching is disabled in `next.config.ts` because the local disk was repeatedly filling up. Re-enable `experimental.turbopackFileSystemCacheForDev` after freeing sufficient disk space. Cold development starts may be slower; the portfolio content and production behavior are unchanged.
+
+## Architecture
 
 ```text
-http://localhost:3000
+app/
+  page.tsx                    Section composition
+  layout.tsx                  Fonts, SEO, social preview, existing PWA setup
+  projects/[slug]/page.tsx     Statically generated project case studies
+  sitemap.ts                  Homepage and case-study URLs
+components/
+  portfolio-nav.tsx           Existing navigation and contact drawer
+  portfolio/
+    Hero.tsx                  Editorial hero, lanyard card and CTAs
+    About.tsx                 Career-transition narrative
+    Skills.tsx                Accessible category controls and technology lists
+    Projects.tsx              Featured work and case-study links
+    Experience.tsx            Verified career timeline and education
+    Contact.tsx               Accessible email-draft form
+    Reveal.tsx                GSAP/ScrollTrigger progressive reveals
+    SceneSupport.tsx          Shared visibility, motion and error handling
+    HeroSculpture.tsx          Lazy sculpture host and static fallback
+    ProjectDevice.tsx         Lazy device host and HTML screenshot fallback
+    scenes/                   React Three Fiber scene logic only
+lib/
+  portfolio-data.ts           Existing roles, dates, education and project sources
+  project-cases.ts            Case-study copy and links derived from those sources
+  portfolio-skills.ts        Categorized technology names
+  contact.ts                 Encoded mailto draft builder
+public/
+  hero-sculpture.webp         Local static sculpture
+  project-previews/          Optimized 1280×720 screenshots
+  portfolio-og.webp           1200×630 social preview
 ```
 
-## Scripts
+The homepage displays the editorial hero with the original draggable lanyard card on the right, followed by About, Tech Arsenal, Selected Work, Experience, and Contact. The metallic sculpture components remain available for reuse.
 
-```bash
-npm run dev      # Start local development server
-npm run build    # Create production build
-npm run start    # Run production server
-npm run lint     # Run ESLint
-```
+## Motion and rendering
 
-## Customization
+- Three.js, React Three Fiber and Drei power the selectable skill objects and project laptops. The hero card uses its existing SVG rope and HTML faces.
+- Heavy scenes load dynamically only on fine-pointer viewports at least 768px wide when reduced motion is off and the scene enters view.
+- A single shared visibility hook pauses rendering outside the viewport and when the document is hidden.
+- Mobile, reduced-motion and unsupported-WebGL environments retain static HTML/image presentations. All navigation and skill selection work independently of WebGL.
+- Device pixel ratio is capped at 1.5; scenes use local textures, bounded geometry, no real-time shadow passes, and no downloaded HDR environments.
+- GSAP and ScrollTrigger provide progressive section reveals. The hero retains its opening animation and lanyard physics without an additional scroll offset. Scrolling remains native.
 
-Most portfolio content lives in `lib/portfolio-data.ts`:
+## Content and contact
 
-- `selectedWork` controls featured projects
-- `techArsenal` controls the stack grid
-- `education` controls education rows
-- `certifications` controls certification cards
-- `training` controls training rows
-- `footerColumns` controls footer navigation links
+Keep employment facts in `lib/portfolio-data.ts` and edit the curated case studies in `lib/project-cases.ts`. No impact metrics or unlisted professional projects have been invented. Operations is described only at the level supplied in the brief.
 
-Main page composition lives in `app/page.tsx`.
+The contact form validates input and opens an email draft. It does **not** deliver a message or store submissions. Sending requires an email application. A direct email link is always available. The form has a native mailto fallback when JavaScript is disabled.
 
-Reusable behavior lives in:
+The canonical domain in `app/layout.tsx` and `app/sitemap.ts` is the existing `https://ssswdev-portfolio.vercel.app`; update both if hosting changes.
 
-- `components/selected-work-section.tsx`
-- `components/portfolio-nav.tsx`
-- `components/TargetCursor.jsx`
+## Assets and verification
 
-## Build
-
-Create a production build:
-
-```bash
+```sh
+node scripts/render-hero-sculpture.mjs       # Rebuild static sculpture and social image
+node scripts/optimize-project-previews.mjs   # Rebuild optimized project screenshots
+node --test tests/portfolio-hero.test.mjs tests/portfolio-site.test.mjs
+npx eslint components/portfolio app/page.tsx app/layout.tsx app/sitemap.ts 'app/projects/[slug]/page.tsx' lib/contact.ts lib/project-cases.ts lib/portfolio-skills.ts
 npm run build
 ```
 
-The app is ready to deploy on any platform that supports Next.js, including Vercel.
-
-## Next.js Note
-
-This repo uses **Next.js 16**, which has API and convention changes. Before editing Next-specific behavior, check the local docs:
-
-```text
-node_modules/next/dist/docs/
-```
+The asset scripts assert image dimensions and size budgets. Server-rendering tests cover the main sections, no-WebGL content, résumé download, encoded email drafts, case-study routes, 404 behavior and sitemap coverage. Browser interaction and visual QA require an available browser connection.
