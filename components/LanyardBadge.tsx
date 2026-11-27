@@ -77,7 +77,7 @@ export default function LanyardBadge({
       height = container.clientHeight;
       badgeWidth = Math.max(1, Math.min(width * 0.66, window.innerWidth < 768 ? 220 : 260, (height - 100) / 1.42));
       badgeHeight = badgeWidth * 1.42;
-      length = Math.max(24, height - badgeHeight - 60);
+      length = Math.max(24, height - badgeHeight - 36);
       badge.style.width = `${badgeWidth}px`;
       badge.style.height = `${badgeHeight}px`;
       points = Array.from({ length: SEGMENTS + 1 }, (_, i) => {
