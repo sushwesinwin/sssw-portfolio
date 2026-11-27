@@ -269,3 +269,100 @@
     display: none;
   }
 }
+
+.premium-hero {
+  background-image: radial-gradient(ellipse at 77% 40%, #19202a66, transparent 52%);
+}
+
+.premium-hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.08' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+section[id] { scroll-margin-top: 6rem; }
+
+.portfolio-section {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding: 5rem 1.5rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #929aa5;
+}
+
+.section-title {
+  font-size: clamp(2.3rem, 4.5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: #f0eee8;
+}
+
+@media (min-width: 640px) {
+  .portfolio-section { padding: 7rem 2.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-section { padding: 8rem 4rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-glow { transition: transform 1.5s ease; }
+  #contact:hover .contact-glow,
+  #contact:focus-within .contact-glow { transform: translate(-3rem, 3rem) scale(1.15); }
+}
+
+@keyframes skills-category-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-category-enter { animation: skills-category-enter 220ms ease-out both; }
+}
+
+.experience-timeline::before,
+.experience-timeline::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  pointer-events: none;
+}
+
+.experience-timeline::before { background: #ffffff26; }
+.experience-timeline::after { background: #f9731670; transform-origin: top; }
+
+@keyframes experience-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-preview { animation: skills-category-enter 220ms ease-out both; }
+  @supports (animation-timeline: view()) {
+    .experience-timeline::after {
+      animation: experience-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+[data-contact-3d-ready="true"] [data-contact-icon] > svg { opacity: 0; }
+
+@keyframes back-to-top-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top { animation: back-to-top-pop 250ms ease-out; }
+}

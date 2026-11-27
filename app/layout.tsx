@@ -48,19 +48,20 @@ export const metadata: Metadata = {
   description:
     "Full-stack developer specializing in scalable SaaS applications, modern web technologies, and high-performance user experiences.",
   authors: [{ name: "Su Shwe Sin Win" }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Su Shwe Sin Win | Full-Stack Developer",
     description:
       "Full-stack developer specializing in scalable SaaS applications, modern web technologies, and high-performance user experiences.",
     type: "website",
-    images: [{ url: "/share-preview.png", width: 1, height: 1 }],
+    images: [{ url: "/portfolio-og.webp", width: 1200, height: 630, alt: "Su Shwe Sin Win — Full-stack software developer" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Su Shwe Sin Win | Full-Stack Developer",
     description:
       "Full-stack developer specializing in scalable SaaS applications, modern web technologies, and high-performance user experiences.",
-    images: ["/share-preview.png"],
+    images: ["/portfolio-og.webp"],
   },
   appleWebApp: {
     capable: true,
