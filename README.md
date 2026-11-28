@@ -51,10 +51,10 @@ The homepage displays the editorial hero with the original draggable lanyard car
 ## Motion and rendering
 
 - Three.js, React Three Fiber and Drei power the selectable skill objects and project laptops. The hero card uses its existing SVG rope and HTML faces.
-- Heavy scenes load dynamically only on fine-pointer viewports at least 768px wide when reduced motion is off and the scene enters view.
+- Scenes load dynamically on mobile and desktop when reduced motion is off and the scene enters view. Mobile and coarse-pointer devices render at a pixel ratio of 1; desktop rendering is capped at 1.5.
 - A single shared visibility hook pauses rendering outside the viewport and when the document is hidden.
-- Mobile, reduced-motion and unsupported-WebGL environments retain static HTML/image presentations. All navigation and skill selection work independently of WebGL.
-- Device pixel ratio is capped at 1.5; scenes use local textures, bounded geometry, no real-time shadow passes, and no downloaded HDR environments.
+- Reduced-motion and unsupported-WebGL environments retain static HTML/image presentations. All navigation and skill selection work independently of WebGL.
+- Scenes use local textures, bounded geometry, no real-time shadow passes, and no downloaded HDR environments.
 - GSAP and ScrollTrigger provide progressive section reveals. The hero retains its opening animation and lanyard physics without an additional scroll offset. Scrolling remains native.
 
 ## Content and contact

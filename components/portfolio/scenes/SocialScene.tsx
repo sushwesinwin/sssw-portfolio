@@ -6,6 +6,7 @@ import { Group, MathUtils } from "three";
 import { SVGLoader, type SVGResult } from "three/examples/jsm/loaders/SVGLoader.js";
 import { socialLinks } from "@/lib/social-links";
 import SceneContext from "./SceneContext";
+import { useSceneDpr } from "../SceneSupport";
 
 type Props = { active: boolean; highlighted: number | null; onReady: () => void; onUnavailable: () => void };
 
@@ -38,7 +39,7 @@ function SocialIcons({ highlighted, onReady }: Pick<Props, "highlighted" | "onRe
 }
 
 export default function SocialScene(props: Props) {
-  return <Canvas aria-hidden="true" orthographic camera={{ position: [0, 0, 5], zoom: 62 }} dpr={[1, 1.5]} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
+  return <Canvas aria-hidden="true" orthographic camera={{ position: [0, 0, 5], zoom: 62 }} dpr={useSceneDpr()} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
     <SceneContext onReady={props.onReady} onUnavailable={props.onUnavailable} />
     <ambientLight intensity={1.8} /><directionalLight position={[-3, 4, 5]} intensity={3} /><directionalLight position={[3, -1, 2]} intensity={1.5} color="#f97316" />
     <Suspense fallback={null}><SocialIcons highlighted={props.highlighted} onReady={props.onReady} /></Suspense>

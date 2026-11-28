@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox, useTexture } from "@react-three/drei";
 import { Group, MathUtils, SRGBColorSpace } from "three";
 import SceneContext from "./SceneContext";
+import { useSceneDpr } from "../SceneSupport";
 
 type Props = { image: string; active: boolean; onReady: () => void; onUnavailable: () => void };
 
@@ -31,7 +32,7 @@ function Laptop({ image, onReady }: Pick<Props, "image" | "onReady">) {
 }
 
 export default function DeviceScene(props: Props) {
-  return <Canvas camera={{ position: [0, 0.7, 5.7], fov: 38 }} dpr={[1, 1.5]} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
+  return <Canvas style={{ touchAction: "pan-y" }} camera={{ position: [0, 0.7, 5.7], fov: 38 }} dpr={useSceneDpr()} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
     <SceneContext onReady={props.onReady} onUnavailable={props.onUnavailable} />
     <ambientLight intensity={1.6} /><directionalLight position={[-3, 4, 5]} intensity={3} /><directionalLight position={[3, -2, 2]} color="#f97316" intensity={1} />
     <Suspense fallback={null}><Laptop image={props.image} onReady={props.onReady} /></Suspense>

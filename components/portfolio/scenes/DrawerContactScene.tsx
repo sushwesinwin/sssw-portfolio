@@ -5,6 +5,7 @@ import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Color, ExtrudeGeometry, Group, MathUtils } from "three";
 import { SVGLoader, type SVGResult } from "three/examples/jsm/loaders/SVGLoader.js";
 import SceneContext from "./SceneContext";
+import { useSceneDpr } from "../SceneSupport";
 
 const icons = ["email", "phone", "whatsapp", "telegram", "address"] as const;
 const colors = { email: new Color("#f97316"), phone: new Color("#f0eee8"), whatsapp: new Color("#76c99c"), telegram: new Color("#80bce1"), address: new Color("#f97316") };
@@ -46,7 +47,7 @@ function ContactIcons({ host, onReady }: Pick<Props, "host" | "onReady">) {
 }
 
 export default function DrawerContactScene(props: Props) {
-  return <Canvas aria-hidden="true" orthographic camera={{ position: [0, 0, 100], zoom: 1, near: 0.1, far: 500 }} dpr={[1, 1.5]} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
+  return <Canvas aria-hidden="true" orthographic camera={{ position: [0, 0, 100], zoom: 1, near: 0.1, far: 500 }} dpr={useSceneDpr()} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
     <SceneContext onReady={props.onReady} onUnavailable={props.onUnavailable} />
     <ambientLight intensity={0.9} /><directionalLight position={[-30, 40, 80]} intensity={3} /><directionalLight position={[40, -10, 30]} intensity={1.2} color="#ffba7a" />
     <Suspense fallback={null}><ContactIcons host={props.host} onReady={props.onReady} /></Suspense>

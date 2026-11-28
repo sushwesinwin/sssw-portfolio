@@ -15,7 +15,7 @@ export function useSceneVisibility() {
   const [active, setActive] = useState(false);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let inView = false;
     const update = () => {
       setEligible(media.matches);
@@ -30,4 +30,16 @@ export function useSceneVisibility() {
     return () => { observer.disconnect(); media.removeEventListener("change", update); document.removeEventListener("visibilitychange", update); };
   }, []);
   return { host, eligible, active, loaded };
+}
+
+export function useSceneDpr() {
+  const [dpr, setDpr] = useState(1);
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    const update = () => setDpr(mobile.matches ? 1 : 1.5);
+    update();
+    mobile.addEventListener("change", update);
+    return () => mobile.removeEventListener("change", update);
+  }, []);
+  return dpr;
 }

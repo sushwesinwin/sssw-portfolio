@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { Group, MathUtils, SRGBColorSpace } from "three";
 import SceneContext from "./SceneContext";
+import { useSceneDpr } from "../SceneSupport";
 
 type SceneProps = {
   active: boolean;
@@ -41,7 +42,7 @@ function Sculpture({ pointer, onReady }: Pick<SceneProps, "pointer" | "onReady">
 
 export default function SculptureScene({ active, pointer, onReady, onUnavailable }: SceneProps) {
   return (
-    <Canvas camera={{ position: [0, 0, 5.8], fov: 43 }} dpr={[1, 1.5]} frameloop={active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} onCreated={({ gl }) => { gl.outputColorSpace = SRGBColorSpace; }} fallback={null}>
+    <Canvas camera={{ position: [0, 0, 5.8], fov: 43 }} dpr={useSceneDpr()} frameloop={active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} onCreated={({ gl }) => { gl.outputColorSpace = SRGBColorSpace; }} fallback={null}>
       <SceneContext onUnavailable={onUnavailable} onReady={onReady} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 5, 4]} intensity={2} color="#f3eee4" />

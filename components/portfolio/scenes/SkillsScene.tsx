@@ -7,6 +7,7 @@ import { Group, MathUtils } from "three";
 import { SVGLoader, type SVGResult } from "three/examples/jsm/loaders/SVGLoader.js";
 import { skillGroups, skillIconPositions, technologyIconPath } from "@/lib/portfolio-skills";
 import SceneContext from "./SceneContext";
+import { useSceneDpr } from "../SceneSupport";
 
 type Props = { active: boolean; selected: number; onReady: () => void; onUnavailable: () => void };
 const allTools = skillGroups.flatMap(group => group.tools);
@@ -63,7 +64,7 @@ function TechnologyNodes({ selected, onReady }: Pick<Props, "selected" | "onRead
 }
 
 export default function SkillsScene(props: Props) {
-  return <Canvas aria-hidden="true" camera={{ position: [0, 0, 5.3], fov: 42 }} dpr={[1, 1.5]} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
+  return <Canvas style={{ touchAction: "pan-y" }} aria-hidden="true" camera={{ position: [0, 0, 5.3], fov: 42 }} dpr={useSceneDpr()} frameloop={props.active ? "always" : "never"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null}>
     <SceneContext onReady={props.onReady} onUnavailable={props.onUnavailable} />
     <ambientLight intensity={1.8} /><directionalLight position={[-3, 4, 5]} intensity={3} /><directionalLight position={[3, -1, 2]} intensity={1.5} color="#f97316" />
     <Suspense fallback={null}><TechnologyNodes key={props.selected} selected={props.selected} onReady={props.onReady} /></Suspense>

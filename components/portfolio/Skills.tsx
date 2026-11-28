@@ -51,12 +51,12 @@ export default function Skills() {
           </div>
         </div>
 
-        <div ref={host} id="skills-display" className="relative isolate min-h-[220px] rounded-2xl md:h-[460px] lg:h-[500px]">
-          <div className="pointer-events-none relative z-10 flex items-center justify-between gap-3 pb-4 md:absolute md:inset-x-7 md:top-6 md:pb-0">
+        <div ref={host} id="skills-display" className="relative isolate h-[360px] rounded-2xl sm:h-[420px] md:h-[460px] lg:h-[500px]">
+          <div className="pointer-events-none absolute inset-x-5 top-6 z-10 flex items-center justify-between gap-3 md:inset-x-7">
             <span className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f97316]"><span aria-hidden="true" className="size-1.5 rounded-full bg-[#f97316]" />{current.name}</span>
             <span className="rounded-full py-1 font-mono text-xs uppercase tracking-wider text-[#929aa5] md:px-2.5 md:text-xs">{current.tools.length} technologies</span>
           </div>
-          <div key={current.name} aria-hidden="true" className={`relative mx-auto grid w-full max-w-sm ${technologies.length === 4 ? "grid-cols-2" : "grid-cols-3"} gap-3 pb-2 transition-opacity duration-500 motion-reduce:transition-none md:absolute md:inset-x-0 md:bottom-12 md:top-14 md:place-content-center md:p-6 ${eligible && ready ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+          <div key={current.name} aria-hidden="true" className={`absolute inset-x-0 bottom-6 top-14 mx-auto grid w-full max-w-sm ${technologies.length === 4 ? "grid-cols-2" : "grid-cols-3"} gap-3 place-content-center p-4 transition-opacity duration-500 motion-reduce:transition-none md:bottom-12 md:p-6 ${eligible && ready ? "pointer-events-none opacity-0" : "opacity-100"}`}>
             {technologies.map(({ name, icon: Icon, color }) => (
               <div key={name} className="skills-category-enter flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl md:aspect-square md:min-h-0 md:gap-3">
                 <Icon className={`size-8 ${name === "Prisma" ? "text-slate-300" : color}`} />
@@ -64,7 +64,7 @@ export default function Skills() {
               </div>
             ))}
           </div>
-          {eligible && loaded && <SceneBoundary onUnavailable={() => setReady(false)}><SkillsScene active={active} selected={selected} onReady={() => setReady(true)} onUnavailable={() => setReady(false)} /></SceneBoundary>}
+          {eligible && loaded && <SceneBoundary onUnavailable={() => setReady(false)}><div className="absolute inset-0"><SkillsScene active={active} selected={selected} onReady={() => setReady(true)} onUnavailable={() => setReady(false)} /></div></SceneBoundary>}
         </div>
       </div>
     </section>
